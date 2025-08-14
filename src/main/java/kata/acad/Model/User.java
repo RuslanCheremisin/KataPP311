@@ -14,11 +14,11 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
+    @Column(name = "firstName", nullable = false)
     @NotNull(message = "Имя не может быть пустым!")
     @Pattern(regexp = "^[\\p{L}'-]+(?:\\s[\\p{L}'-]+)*$", message = "Можно использовать только буквы и дефисы(для составных имён)!")
     private String firstName;
-    @Column
+    @Column(name = "lastName")
     @Pattern(regexp = "^[\\p{L}'-]+(?:\\s[\\p{L}'-]+)*$", message = "Можно использовать только буквы и дефисы(для составных фамилий)!")
     private String lastName;
     @Column(nullable = false)
